@@ -1,10 +1,54 @@
 # Mori Wallpapers
 
-The wallpapers and account pictures of the Mori desktop: twelve photographs for the desktop and lock screen, and ten account pictures for the users a new system offers.
+The wallpapers and account pictures of the Mori desktop: ten Mori-designed wallpaper concepts in
+paired light and dark halves, twelve photographs inherited from the desktop this project started on,
+and ten account pictures for the users a new system offers.
+
+## The 1.4 concept set
+
+`metadata/wallpapers.json` names ten concepts. Each is one design rendered twice, from the same SVG
+with a different tone table, so switching between light and dark mode moves to the picture that
+concept also has in that tone rather than to a filter over the one it already had. All of them are
+3840x2160 PNGs, all of them use only the palette, and none of them is the bloom: a wallpaper may use
+the petal as a motif and may not assemble the mark behind a window.
+
+| Concept | What it is |
+|---|---|
+| `bloom-drift` | Three petals the frame cuts, each a quarter turn further than the last. |
+| `petal-meadow` | A grid of small petals, every one of them a little somewhere else. |
+| `fold-horizon` | The petal's fold straightened into four bands and laid down like a horizon. |
+| `meridian-rings` | Concentric rings off-centre, opening from one corner of the panel. |
+| `strata` | Uneven horizontal strata of the palette, with hairlines between. |
+| `bloom-aperture` | Petals receding along a diagonal, each turned and shrunk from the last. |
+| `tide` | Two wide smoothsteps crossing. The quietest thing in the set. |
+| `lattice` | The petal's two fold radii interlaced into a grid. |
+| `night-bloom` | Petals at the four strengths the master's fold is measured at. |
+| `quiet-centre` | One low-contrast petal off-centre in an even field. The set's default. |
+
+Everything about them is generated, and the generation is checked in:
+
+```console
+$ tools/render-concepts.py                # concepts/*.svg -> sources/*.png and the manifest
+$ tools/check-wallpapers.py               # six gates over the shipped set
+$ tools/check-wallpapers-selftest.py      # proves each of those six gates can fail
+```
+
+[concepts/PROVENANCE.md](concepts/PROVENANCE.md) says where the petal geometry comes from, why PNG,
+and what the licence of this set is. Settings and the shell resolve a concept pair through
+`mori-core`'s appearance service; nothing here has to know which half is showing.
 
 ## License
 
-* [Unsplash License](https://unsplash.com/license)
+Two different things are in this repository, under two different licences:
+
+* **The ten concept wallpapers and their SVG sources** are Mori's own artwork, generated from the
+  brand geometry. `LICENSE.concepts`, BSD-3-Clause, the same terms Mori's brand artwork is
+  distributed under in `mori-toolkit`.
+* **The twelve photographs in `sources/`** remain under the
+  [Unsplash License](https://unsplash.com/license), recorded in `LICENSE`.
+
+* **The ten account pictures in `avatars/`** are third-party, credited photographer by photographer
+  in `avatars/README.md`.
 
 ## Part of Mori OS
 
@@ -13,7 +57,7 @@ is derived from the [Cutefish](https://github.com/cutefishos) desktop, and this
 repository is Mori's copy of
 [`cutefishos/wallpapers`](https://github.com/cutefishos/wallpapers).
 
-**The credit gap.** The ten account pictures are credited photographer by photographer in `avatars/README.md`. **The twelve files in `sources/` have no credit record and no EXIF segment to recover one from**, which is an open item for the release: see the licence and asset inventory in `mori-os`.
+**The credit gap.** The ten account pictures are credited photographer by photographer in `avatars/README.md`. **The twelve files in `sources/` have no credit record and no EXIF segment to recover one from**, which is an open item for the release: see the licence and asset inventory in `mori-os`. The concept set was made to give the desktop something it can name, not to replace those twelve; they still install.
 
 **Provenance.** No commit was rewritten and no licence header was changed during
 the migration, so `git log` and `git blame` in this repository still name the
@@ -25,9 +69,11 @@ for how the pieces fit.
 
 **Build.** Mori's continuous integration - the reusable workflows in
 [`Morii-OS/.github`](https://github.com/Morii-OS/.github) - configures, builds and
-packages this repository on every push and pull request. It runs no test suite,
-because this repository has none: what it ships is data, and a validation job for
-that data is still to be written.
+packages this repository on every push and pull request, and a second job validates the
+data: it runs `tools/check-wallpapers.py` over the shipped set and
+`tools/check-wallpapers-selftest.py` over fixtures built to break each gate on purpose.
+Before 1.4 this repository shipped data with no check at all, and the twelve photographs
+had arrived at eleven different sizes without anything noticing.
 
 **Status.** Mori CI builds and validates it on every push and pull request. Mori publishes no download yet - no APT repository, no signing key of its own, no ISO to install from - so the way to use it is to build it from source.
 

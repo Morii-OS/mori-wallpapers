@@ -1,0 +1,97 @@
+{
+ "version": 1,
+ "width": 3840,
+ "height": 2160,
+ "concepts": [
+  {
+   "id": "bloom-drift",
+   "title": "Bloom Drift",
+   "note": "Three petals the frame cuts, each a quarter turn further than the last.",
+   "files": {
+    "light": "bloom-drift-light.png",
+    "dark": "bloom-drift-dark.png"
+   }
+  },
+  {
+   "id": "petal-meadow",
+   "title": "Petal Meadow",
+   "note": "A grid of small petals, every one of them a little somewhere else.",
+   "files": {
+    "light": "petal-meadow-light.png",
+    "dark": "petal-meadow-dark.png"
+   }
+  },
+  {
+   "id": "fold-horizon",
+   "title": "Fold Horizon",
+   "note": "The petal's fold straightened into four bands and laid down like a horizon.",
+   "files": {
+    "light": "fold-horizon-light.png",
+    "dark": "fold-horizon-dark.png"
+   }
+  },
+  {
+   "id": "meridian-rings",
+   "title": "Meridian Rings",
+   "note": "Concentric rings off-centre, opening from one corner of the panel.",
+   "files": {
+    "light": "meridian-rings-light.png",
+    "dark": "meridian-rings-dark.png"
+   }
+  },
+  {
+   "id": "strata",
+   "title": "Strata",
+   "note": "Uneven horizontal strata of the palette, with hairlines between.",
+   "files": {
+    "light": "strata-light.png",
+    "dark": "strata-dark.png"
+   }
+  },
+  {
+   "id": "bloom-aperture",
+   "title": "Bloom Aperture",
+   "note": "Petals receding along a diagonal, each turned and shrunk from the last.",
+   "files": {
+    "light": "bloom-aperture-light.png",
+    "dark": "bloom-aperture-dark.png"
+   }
+  },
+  {
+   "id": "tide",
+   "title": "Tide",
+   "note": "Two wide smoothsteps crossing. The quietest thing in the set.",
+   "files": {
+    "light": "tide-light.png",
+    "dark": "tide-dark.png"
+   }
+  },
+  {
+   "id": "lattice",
+   "title": "Lattice",
+   "note": "The petal's two fold radii interlaced into a grid.",
+   "files": {
+    "light": "lattice-light.png",
+    "dark": "lattice-dark.png"
+   }
+  },
+  {
+   "id": "night-bloom",
+   "title": "Night Bloom",
+   "note": "Petals at the four strengths the master's fold is measured at.",
+   "files": {
+    "light": "night-bloom-light.png",
+    "dark": "night-bloom-dark.png"
+   }
+  },
+  {
+   "id": "quiet-centre",
+   "title": "Quiet Centre",
+   "note": "One low-contrast petal off-centre in an even field. The set's default.",
+   "files": {
+    "light": "quiet-centre-light.png",
+    "dark": "quiet-centre-dark.png"
+   }
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160">
+<title>Meridian Rings - light</title>
+<rect x="0" y="0" width="3840" height="2160" fill="#FFF3E2" opacity="1"/>
+<circle cx="2764.8" cy="518.4" r="190" fill="none" stroke="#9FB79A" stroke-width="2" opacity="0.105"/>
+<circle cx="2764.8" cy="518.4" r="400" fill="none" stroke="#4F8B86" stroke-width="8" opacity="0.224"/>
+<circle cx="2764.8" cy="518.4" r="610" fill="none" stroke="#6F8A6C" stroke-width="14" opacity="0.385"/>
+<circle cx="2764.8" cy="518.4" r="820" fill="none" stroke="#9FB79A" stroke-width="20" opacity="0.581"/>
+<circle cx="2764.8" cy="518.4" r="1030" fill="none" stroke="#4F8B86" stroke-width="2" opacity="0.105"/>
+<circle cx="2764.8" cy="518.4" r="1240" fill="none" stroke="#6F8A6C" stroke-width="8" opacity="0.224"/>
+<circle cx="2764.8" cy="518.4" r="1450" fill="none" stroke="#9FB79A" stroke-width="14" opacity="0.385"/>
+<circle cx="2764.8" cy="518.4" r="1660" fill="none" stroke="#4F8B86" stroke-width="20" opacity="0.581"/>
+<circle cx="2764.8" cy="518.4" r="1870" fill="none" stroke="#6F8A6C" stroke-width="2" opacity="0.105"/>
+<circle cx="2764.8" cy="518.4" r="2080" fill="none" stroke="#9FB79A" stroke-width="8" opacity="0.224"/>
+<circle cx="2764.8" cy="518.4" r="2290" fill="none" stroke="#4F8B86" stroke-width="14" opacity="0.385"/>
+<circle cx="2764.8" cy="518.4" r="2500" fill="none" stroke="#6F8A6C" stroke-width="20" opacity="0.581"/>
+<circle cx="2764.8" cy="518.4" r="2710" fill="none" stroke="#9FB79A" stroke-width="2" opacity="0.105"/>
+<circle cx="2764.8" cy="518.4" r="2920" fill="none" stroke="#4F8B86" stroke-width="8" opacity="0.224"/>
+<circle cx="2764.8" cy="518.4" r="3130" fill="none" stroke="#6F8A6C" stroke-width="14" opacity="0.385"/>
+<circle cx="2764.8" cy="518.4" r="3340" fill="none" stroke="#9FB79A" stroke-width="20" opacity="0.581"/>
+<circle cx="2764.8" cy="518.4" r="3550" fill="none" stroke="#4F8B86" stroke-width="2" opacity="0.105"/>
+<circle cx="2764.8" cy="518.4" r="3760" fill="none" stroke="#6F8A6C" stroke-width="8" opacity="0.224"/>
+<circle cx="2764.8" cy="518.4" r="3970" fill="none" stroke="#9FB79A" stroke-width="14" opacity="0.385"/>
+<circle cx="2764.8" cy="518.4" r="4180" fill="none" stroke="#4F8B86" stroke-width="20" opacity="0.581"/>
+<circle cx="2764.8" cy="518.4" r="4390" fill="none" stroke="#6F8A6C" stroke-width="2" opacity="0.105"/>
+<circle cx="2764.8" cy="518.4" r="4600" fill="none" stroke="#9FB79A" stroke-width="8" opacity="0.224"/>
+<circle cx="2764.8" cy="518.4" r="4810" fill="none" stroke="#4F8B86" stroke-width="14" opacity="0.385"/>
+<circle cx="2764.8" cy="518.4" r="5020" fill="none" stroke="#6F8A6C" stroke-width="20" opacity="0.581"/>
+<circle cx="2764.8" cy="518.4" r="5230" fill="none" stroke="#9FB79A" stroke-width="2" opacity="0.105"/>
+<circle cx="2764.8" cy="518.4" r="5440" fill="none" stroke="#4F8B86" stroke-width="8" opacity="0.224"/>
+<path d="M694.79,60.41L908.93,60.41L908.93,306.87A178.22,178.22 0 0 1 730.71,485.08L558.29,485.08A41.72,41.72 0 0 1 516.57,443.36L516.57,238.63A178.22,178.22 0 0 1 694.79,60.41Z" transform="translate(2764.8 518.4) scale(0.9) rotate(15) translate(-500 -500)" fill="#2F5B58" opacity="0.55"/>
+</svg>
