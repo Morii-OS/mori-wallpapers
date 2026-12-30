@@ -42,7 +42,12 @@ jobs:
       - name: Install what renders, measures and installs the rasters
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends ca-certificates cmake librsvg2-bin \
+          # make, and nothing else of a toolchain. CMake's generator asks for a build program
+          # before project() is even read, so check-install.py cannot configure the tree without
+          # one - run 52684368647 died for exactly that reason, and a check that cannot start is
+          # not a passing check. There is still no compiler here, because CMakeLists.txt names no
+          # languages: an asset repository has nothing to compile.
+          apt-get install -y --no-install-recommends ca-certificates cmake make librsvg2-bin \
             imagemagick python3
         env:
           DEBIAN_FRONTEND: noninteractive
