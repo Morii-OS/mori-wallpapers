@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160">
+<title>Quiet Centre - dark</title>
+<rect x="0" y="0" width="3840" height="2160" fill="#101817" opacity="1"/>
+<defs><linearGradient id="quiet" gradientUnits="userSpaceOnUse" x1="3840" y1="0" x2="0" y2="2160"><stop offset="0" stop-color="#1C2826" stop-opacity="0.75"/><stop offset="1" stop-color="#101817" stop-opacity="0"/></linearGradient></defs>
+<rect x="0" y="0" width="3840" height="2160" fill="url(#quiet)" opacity="1"/>
+<path d="M91.07,60.41L305.21,60.41A178.22,178.22 0 0 1 483.43,238.63L483.43,443.36A41.72,41.72 0 0 1 441.71,485.08L269.29,485.08A178.22,178.22 0 0 1 91.07,306.87L91.07,60.41Z" transform="translate(1152 1339.2) scale(2.2) rotate(18) translate(-500 -500)" fill="#4F8B86" opacity="0.15"/>
+<circle cx="1152" cy="1339.2" r="620" fill="none" stroke="#4F8B86" stroke-width="5" opacity="0.32"/>
+</svg>

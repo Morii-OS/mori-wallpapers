@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160">
+<title>Bloom Drift - light</title>
+<rect x="0" y="0" width="3840" height="2160" fill="#FFF3E2" opacity="1"/>
+<defs><linearGradient id="drift" gradientUnits="userSpaceOnUse" x1="0" y1="2160" x2="3840" y2="0"><stop offset="0" stop-color="#CFC7E6" stop-opacity="1"/><stop offset="1" stop-color="#FFF3E2" stop-opacity="1"/></linearGradient></defs>
+<rect x="0" y="0" width="3840" height="2160" fill="url(#drift)" opacity="1"/>
+<path d="M91.07,60.41L305.21,60.41A178.22,178.22 0 0 1 483.43,238.63L483.43,443.36A41.72,41.72 0 0 1 441.71,485.08L269.29,485.08A178.22,178.22 0 0 1 91.07,306.87L91.07,60.41Z" transform="translate(760 640) scale(2.6) rotate(0) translate(-500 -500)" fill="#6F8A6C" opacity="0.32"/>
+<path d="M694.79,60.41L908.93,60.41L908.93,306.87A178.22,178.22 0 0 1 730.71,485.08L558.29,485.08A41.72,41.72 0 0 1 516.57,443.36L516.57,238.63A178.22,178.22 0 0 1 694.79,60.41Z" transform="translate(2680 1520) scale(2) rotate(90) translate(-500 -500)" fill="#4F8B86" opacity="0.55"/>
+<path d="M91.07,60.41L305.21,60.41A178.22,178.22 0 0 1 483.43,238.63L483.43,443.36A41.72,41.72 0 0 1 441.71,485.08L269.29,485.08A178.22,178.22 0 0 1 91.07,306.87L91.07,60.41Z" transform="translate(1720 300) scale(1.5) rotate(200) translate(-500 -500)" fill="#9FB79A" opacity="0.83"/>
+</svg>

@@ -19,3 +19,45 @@ on:
 jobs:
   build:
     uses: Morii-OS/.github/.github/workflows/build-component.yml@main
+
+  # What this repository ships is mostly data, and data with no check drifts: the twelve
+  # photographs arrived at eleven different sizes and nothing noticed. The 1.4 concept set is
+  # generated artwork with a specification, so the specification is run on every push - and the
+  # checker itself is run against fixtures broken one way each, because a gate nobody has watched
+  # fire is a gate that might not be there.
+  #
+  # The container needs librsvg2-bin and ImageMagick to re-render and to measure pixels. Where
+  # either is missing the scripts say "skipped" rather than pass silently; here both are installed,
+  # so nothing is skipped.
+  concepts:
+    name: wallpaper set validates
+    runs-on: ubuntu-24.04
+    container:
+      image: debian:trixie
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Install what renders, measures and installs the rasters
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates cmake librsvg2-bin \
+            imagemagick python3
+        env:
+          DEBIAN_FRONTEND: noninteractive
+
+      - name: Check out the wallpapers
+        uses: actions/checkout@v4
+
+      - name: Every concept, both halves, at the size and in the palette it claims
+        run: python3 tools/check-wallpapers.py
+
+      - name: The checker is capable of failing
+        run: python3 tools/check-wallpapers-selftest.py
+
+      # Not a test of the artwork: a test of the packaging claim. The appearance service reads the
+      # catalogue out of /usr/share/backgrounds/cutefishos at run time, so configure, install into a
+      # throwaway root, and check that every file the manifest names is on that path.
+      - name: The manifest's files are the installed files
+        run: python3 tools/check-install.py

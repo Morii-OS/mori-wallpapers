@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160">
+<title>Tide - light</title>
+<rect x="0" y="0" width="3840" height="2160" fill="#FFF3E2" opacity="1"/>
+<defs><linearGradient id="tide-a" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="3840" y2="2160"><stop offset="0" stop-color="#CFC7E6" stop-opacity="0"/><stop offset="0.5" stop-color="#9FB79A" stop-opacity="0.55"/><stop offset="1" stop-color="#CFC7E6" stop-opacity="0"/></linearGradient><linearGradient id="tide-b" gradientUnits="userSpaceOnUse" x1="0" y1="2160" x2="3840" y2="0"><stop offset="0" stop-color="#4F8B86" stop-opacity="0"/><stop offset="0.45" stop-color="#4F8B86" stop-opacity="0.4"/><stop offset="1" stop-color="#FFF3E2" stop-opacity="0"/></linearGradient></defs>
+<rect x="0" y="0" width="3840" height="2160" fill="url(#tide-a)" opacity="1"/>
+<rect x="0" y="0" width="3840" height="2160" fill="url(#tide-b)" opacity="1"/>
+</svg>

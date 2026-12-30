@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160">
+<title>Fold Horizon - light</title>
+<rect x="0" y="0" width="3840" height="2160" fill="#FFF3E2" opacity="1"/>
+<defs><linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="2160"><stop offset="0" stop-color="#CFC7E6" stop-opacity="0.9"/><stop offset="1" stop-color="#FFF3E2" stop-opacity="0"/></linearGradient></defs>
+<rect x="0" y="0" width="3840" height="2160" fill="url(#sky)" opacity="1"/>
+<path d="M0,1180 C1075,865 2764,1045 3840,955 L3840,2160 L0,2160 Z" fill="#6F8A6C" opacity="0.15"/>
+<path d="M0,1420 C1075,1105 2764,1285 3840,1195 L3840,2160 L0,2160 Z" fill="#9FB79A" opacity="0.32"/>
+<path d="M0,1700 C1075,1385 2764,1565 3840,1475 L3840,2160 L0,2160 Z" fill="#4F8B86" opacity="0.55"/>
+<path d="M0,1980 C1075,1665 2764,1845 3840,1755 L3840,2160 L0,2160 Z" fill="#2F5B58" opacity="0.83"/>
+</svg>

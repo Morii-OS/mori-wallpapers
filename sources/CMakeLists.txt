@@ -16,4 +16,38 @@ set(BACKGROUNDS
 	wallpaper-11.jpg
 )
 
-install(FILES ${BACKGROUNDS} DESTINATION /usr/share/backgrounds/cutefishos)
+# The 1.4 concept set: ten designs, each shipped twice so light and dark mode are two
+# deliberate pictures rather than one picture with a filter over it. The names carry the variant
+# because the installed directory is flat and the theme service resolves a concept by id.
+# PNG, at the size and in the fields docs/IDENTITY.md names for wallpapers; the twelve
+# third-party photographs above stay JPEG because they arrived that way and re-encoding a
+# photograph to buy nothing is not a change.
+set(CONCEPTS
+	bloom-drift-light.png
+	bloom-drift-dark.png
+	petal-meadow-light.png
+	petal-meadow-dark.png
+	fold-horizon-light.png
+	fold-horizon-dark.png
+	meridian-rings-light.png
+	meridian-rings-dark.png
+	strata-light.png
+	strata-dark.png
+	bloom-aperture-light.png
+	bloom-aperture-dark.png
+	tide-light.png
+	tide-dark.png
+	lattice-light.png
+	lattice-dark.png
+	night-bloom-light.png
+	night-bloom-dark.png
+	quiet-centre-light.png
+	quiet-centre-dark.png
+)
+
+install(FILES ${BACKGROUNDS} ${CONCEPTS} DESTINATION /usr/share/backgrounds/cutefishos)
+
+# The concept catalogue is what lets the shell ask "which pair belongs to bloom-drift?" instead of
+# guessing from filenames. It installs beside the rasters it names.
+install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/../metadata/wallpapers.json
+	DESTINATION /usr/share/backgrounds/cutefishos)
