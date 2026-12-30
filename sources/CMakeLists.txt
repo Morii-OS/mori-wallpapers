@@ -1,5 +1,10 @@
 cmake_minimum_required(VERSION 3.5)
-project(unsplash-wallpapers)
+# No languages, as in the top-level CMakeLists.txt, and this one is the file that actually
+# mattered: a nested project() re-applies CMake's default - C and CXX - to its own scope, so
+# naming none at the top and then calling project() here still made the configure ask for a
+# compiler. Run 52705578293 failed on exactly this line's effect after the top-level fix, which
+# is the difference between a check that was read and one that was run.
+project(unsplash-wallpapers NONE)
 
 set(BACKGROUNDS
 	default.jpg
