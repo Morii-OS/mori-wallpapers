@@ -32,6 +32,7 @@ written to concepts/ whether or not the rasters are.
 """
 
 import json
+import math
 import os
 import subprocess
 import sys
@@ -125,7 +126,7 @@ def sequence(step, spread):
 
 
 # --------------------------------------------------------------------------------------
-# The ten concepts. Each takes the tone table and returns the SVG body.
+# The twelve concepts. Each takes the tone table and returns the SVG body.
 
 def bloom_drift(T):
     """Three petals the frame cuts, each a quarter turn further than the last.
@@ -323,6 +324,82 @@ def quiet_centre(T):
     return "\n".join(body)
 
 
+def petal_orbit(T):
+    """Petals marching along one ellipse, each turned to face where it is going.
+
+    Every other concept places its petals on a grid (petal-meadow, lattice), by a scatter
+    (night-bloom), along a diagonal (bloom-aperture) or at one point (bloom-drift, quiet-centre).
+    This is the one whose placements come from a curve, and the curve is drawn as a hairline so the
+    rule that placed them is visible rather than implied. The turn follows the tangent, so the
+    petals read as travelling rather than as fallen.
+
+    It is also the set's test of the "never the mark" rule. Petals arranged around a centre are what
+    a bloom looks like, so three things keep this from becoming one: the petals sit on an *ellipse*
+    and not a circle, they are each turned by the tangent instead of by a step about the shared
+    centre, and the two petal outlines alternate, which a mark never does.
+    """
+    shapes = motif()["petals"]
+    body = [rect(T["ground"])]
+    body.append('<defs>%s</defs>' % linear_gradient(
+        "orbit", [(0.0, T["deep"], 0.85), (1.0, T["ground"], 0.0)],
+        WIDTH * 0.5, HEIGHT * 0.5, 0, 0))
+    body.append(rect("url(#orbit)"))
+
+    centre_x, centre_y = WIDTH * 0.50, HEIGHT * 0.50
+    radius_x, radius_y = WIDTH * 0.33, HEIGHT * 0.29
+    body.append('<ellipse cx="%g" cy="%g" rx="%g" ry="%g" fill="none" stroke="%s" '
+                'stroke-width="4" opacity="0.32"/>' % (centre_x, centre_y, radius_x, radius_y,
+                                                        T["hair"]))
+    steps = 16
+    for index in range(steps):
+        angle = 2.0 * math.pi * index / steps
+        centre_petal_x = centre_x + radius_x * math.cos(angle)
+        centre_petal_y = centre_y + radius_y * math.sin(angle)
+        # Two cycles round the frame, so the sizes alternate the way a travelling sequence does
+        # rather than growing once and jumping back at the seam.
+        scale = 0.26 + 0.16 * (0.5 + 0.5 * math.sin(2.0 * angle))
+        turn = math.degrees(angle) + 90.0
+        fill = (T["mid"], T["cool"], T["hard"], T["coolDeep"])[index % 4]
+        body.append(petal(shapes[index % 2], centre_petal_x, centre_petal_y, scale, turn, fill,
+                          PETAL_ALPHA[index % 4]))
+    # The ellipse's other focus, empty: the frame says where the orbit is looking from.
+    offset = math.sqrt(max(radius_x * radius_x - radius_y * radius_y, 0.0))
+    body.append('<circle cx="%g" cy="%g" r="%g" fill="%s" opacity="0.22"/>'
+                % (centre_x - offset, centre_y, 26, T["cool"]))
+    return "\n".join(body)
+
+
+def fold_split(T):
+    """One fold across the whole frame: the ground above it, weight below.
+
+    fold-horizon lays the petal's fold down four times, small enough to be a horizon. This is the
+    same curve once, grown until it divides the picture, with a second copy lower down at a lower
+    strength so the division has a shelf rather than an edge. Nothing is placed on top of it: the
+    concept exists to show the fold at a size where it is the whole design, and the only mark on the
+    frame is the fold's own hairline.
+    """
+    radius = motif()["geometry"]["sideRadius"] * 9.0
+    body = [rect(T["ground"])]
+    body.append('<defs>%s</defs>' % linear_gradient(
+        "fold-sky", [(0.0, T["deep"], 0.55), (1.0, T["ground"], 0.0)], 0, 0, 0, HEIGHT * 0.6))
+    body.append(rect("url(#fold-sky)"))
+
+    def fold(base, fill, opacity):
+        return ('<path d="M0,%g C%g,%g %g,%g %d,%g L%d,%d L0,%d Z" fill="%s" opacity="%g"/>'
+                % (base, WIDTH * 0.26, base - radius * 0.38, WIDTH * 0.68, base + radius * 0.20,
+                   WIDTH, base - radius * 0.06, WIDTH, HEIGHT, HEIGHT, fill, opacity))
+
+    body.append(fold(HEIGHT * 0.62, T["deep"], 0.90))
+    body.append(fold(HEIGHT * 0.80, T["mid"], 0.55))
+    # The fold's own edge, on top of both: this concept is the line, so the line is drawn.
+    body.append('<path d="M0,%g C%g,%g %g,%g %d,%g" fill="none" stroke="%s" stroke-width="6" '
+                'opacity="0.83"/>'
+                % (HEIGHT * 0.62, WIDTH * 0.26, HEIGHT * 0.62 - radius * 0.38,
+                   WIDTH * 0.68, HEIGHT * 0.62 + radius * 0.20, WIDTH,
+                   HEIGHT * 0.62 - radius * 0.06, T["hair"]))
+    return "\n".join(body)
+
+
 CONCEPTS = (
     ("bloom-drift", "Bloom Drift", bloom_drift,
      "Three petals the frame cuts, each a quarter turn further than the last."),
@@ -344,6 +421,10 @@ CONCEPTS = (
      "Petals at the four strengths the master's fold is measured at."),
     ("quiet-centre", "Quiet Centre", quiet_centre,
      "One low-contrast petal off-centre in an even field. The set's default."),
+    ("petal-orbit", "Petal Orbit", petal_orbit,
+     "Petals marching along one ellipse, each turned to face where it is going."),
+    ("fold-split", "Fold Split", fold_split,
+     "The petal's fold drawn once, at the size where it divides the frame."),
 )
 
 
