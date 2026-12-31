@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160">
+<title>Fold Split - dark</title>
+<rect x="0" y="0" width="3840" height="2160" fill="#101817" opacity="1"/>
+<defs><linearGradient id="fold-sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1296"><stop offset="0" stop-color="#1C2826" stop-opacity="0.55"/><stop offset="1" stop-color="#101817" stop-opacity="0"/></linearGradient></defs>
+<rect x="0" y="0" width="3840" height="2160" fill="url(#fold-sky)" opacity="1"/>
+<path d="M0,1339.2 C998.4,729.688 2611.2,1660 3840,1242.96 L3840,2160 L0,2160 Z" fill="#1C2826" opacity="0.9"/>
+<path d="M0,1728 C998.4,1118.49 2611.2,2048.8 3840,1631.76 L3840,2160 L0,2160 Z" fill="#2F5B58" opacity="0.55"/>
+<path d="M0,1339.2 C998.4,729.688 2611.2,1660 3840,1242.96" fill="none" stroke="#4F8B86" stroke-width="6" opacity="0.83"/>
+</svg>

@@ -1,13 +1,13 @@
 # Mori Wallpapers
 
-The wallpapers and account pictures of the Mori desktop: ten Mori-designed wallpaper concepts in
+The wallpapers and account pictures of the Mori desktop: twelve Mori-designed wallpaper concepts in
 paired light and dark halves, twelve photographs inherited from the desktop this project started on,
 and ten account pictures for the users a new system offers.
 
-## The 1.4 concept set
+## The concept set
 
-`metadata/wallpapers.json` names ten concepts. Each is one design rendered twice, from the same SVG
-with a different tone table, so switching between light and dark mode moves to the picture that
+`metadata/wallpapers.json` names twelve concepts. Each is one design rendered twice, from the same
+SVG with a different tone table, so switching between light and dark mode moves to the picture that
 concept also has in that tone rather than to a filter over the one it already had. All of them are
 3840x2160 PNGs, all of them use only the palette, and none of them is the bloom: a wallpaper may use
 the petal as a motif and may not assemble the mark behind a window.
@@ -24,9 +24,15 @@ the petal as a motif and may not assemble the mark behind a window.
 | `lattice` | The petal's two fold radii interlaced into a grid. |
 | `night-bloom` | Petals at the four strengths the master's fold is measured at. |
 | `quiet-centre` | One low-contrast petal off-centre in an even field. The set's default. |
+| `petal-orbit` | Petals marching along one ellipse, each turned to face where it is going. |
+| `fold-split` | The petal's fold drawn once, at the size where it divides the frame. |
+
+The set was ten when 1.4 shipped. `petal-orbit` and `fold-split` were added for 1.4.1, and they were
+chosen to be *mechanisms* the set did not have rather than variations it had: an orbit is the only
+placement rule that comes off a curve, and `fold-split` is the fold at a scale no other concept uses.
+Nothing in the ten was redrawn, so an installed 1.4 desktop keeps the pictures it already had.
 
 Everything about them is generated, and the generation is checked in:
-
 ```console
 $ tools/render-concepts.py                # concepts/*.svg -> sources/*.png and the manifest
 $ tools/check-wallpapers.py               # six gates over the shipped set
@@ -41,7 +47,7 @@ and what the licence of this set is. Settings and the shell resolve a concept pa
 
 Two different things are in this repository, under two different licences:
 
-* **The ten concept wallpapers and their SVG sources** are Mori's own artwork, generated from the
+* **The twelve concept wallpapers and their SVG sources** are Mori's own artwork, generated from the
   brand geometry. `LICENSE.concepts`, BSD-3-Clause, the same terms Mori's brand artwork is
   distributed under in `mori-toolkit`.
 * **The twelve photographs in `sources/`** remain under the

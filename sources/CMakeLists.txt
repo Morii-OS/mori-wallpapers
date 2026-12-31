@@ -21,7 +21,7 @@ set(BACKGROUNDS
 	wallpaper-11.jpg
 )
 
-# The 1.4 concept set: ten designs, each shipped twice so light and dark mode are two
+# The concept set: twelve designs, each shipped twice so light and dark mode are two
 # deliberate pictures rather than one picture with a filter over it. The names carry the variant
 # because the installed directory is flat and the theme service resolves a concept by id.
 # PNG, at the size and in the fields docs/IDENTITY.md names for wallpapers; the twelve
@@ -48,6 +48,10 @@ set(CONCEPTS
 	night-bloom-dark.png
 	quiet-centre-light.png
 	quiet-centre-dark.png
+	petal-orbit-light.png
+	petal-orbit-dark.png
+	fold-split-light.png
+	fold-split-dark.png
 )
 
 install(FILES ${BACKGROUNDS} ${CONCEPTS} DESTINATION /usr/share/backgrounds/cutefishos)

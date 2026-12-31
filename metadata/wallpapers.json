@@ -92,6 +92,24 @@
     "light": "quiet-centre-light.png",
     "dark": "quiet-centre-dark.png"
    }
+  },
+  {
+   "id": "petal-orbit",
+   "title": "Petal Orbit",
+   "note": "Petals marching along one ellipse, each turned to face where it is going.",
+   "files": {
+    "light": "petal-orbit-light.png",
+    "dark": "petal-orbit-dark.png"
+   }
+  },
+  {
+   "id": "fold-split",
+   "title": "Fold Split",
+   "note": "The petal's fold drawn once, at the size where it divides the frame.",
+   "files": {
+    "light": "fold-split-light.png",
+    "dark": "fold-split-dark.png"
+   }
   }
  ]
 }
